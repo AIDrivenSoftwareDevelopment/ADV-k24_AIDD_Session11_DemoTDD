@@ -35,6 +35,13 @@ export function createApp({ now }) {
     if (req.method === 'POST' && req.url === '/bookings') {
       const payload = await readJsonBody(req);
       const { room, date, start, end } = payload;
+      const validRoom = typeof room === 'string' && room.trim().length > 0;
+      const validDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+      const timeRe = /^([01]\d|2[0-3]):([0-5]\d)$/;
+      const validTime = typeof start === 'string' && typeof end === 'string' && timeRe.test(start) && timeRe.test(end) && end > start;
+      if (!validRoom || !validDate || !validTime) {
+        return send(400, { error: 'Thông tin đặt phòng chưa hợp lệ' });
+      }
       if (hasRoomClash(bookings, payload)) {
         return send(409, { error: 'Phòng đã có lịch trong giờ này' });
       }
