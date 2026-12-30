@@ -1,0 +1,19 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (137.5869ms)
+✔ hai lịch liền kề được nhận (31.6456ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (152.6747ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (56.279ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (38.4349ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (21.8163ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (30.3309ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 646.8158

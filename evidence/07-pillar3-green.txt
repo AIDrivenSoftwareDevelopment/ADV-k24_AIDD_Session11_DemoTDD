@@ -1,0 +1,24 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (139.3596ms)
+✔ hai lịch liền kề được nhận (65.7066ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (144.1032ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (68.0493ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (32.1832ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (21.868ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (42.1418ms)
+✔ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (166.4346ms)
+✔ từ chối 400 khi giờ kết thúc trước giờ bắt đầu và không lưu (52.5367ms)
+✔ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (31.7031ms)
+✔ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (45.6203ms)
+✔ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (30.3735ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 697.7149

@@ -1,0 +1,85 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (100.4806ms)
+✔ hai lịch liền kề được nhận (33.2903ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (115.1779ms)
+✖ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (45.0546ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/cancel-rule.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+✖ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (27.2238ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/cancel-rule.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (19.0204ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (21.8376ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.9739
+
+✖ failing tests:
+
+test at tests\cancel-rule.test.js:16:1
+✖ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (45.0546ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/cancel-rule.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }
+
+test at tests\cancel-rule.test.js:25:1
+✖ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (27.2238ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/cancel-rule.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual'
+  }

@@ -1,0 +1,46 @@
+=== 1) npm test tai diem dung ===
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (175.996ms)
+✔ hai lịch liền kề được nhận (201.816ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (166.8249ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (243.7282ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (116.7827ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (149.5446ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (32.6681ms)
+✔ đổi giờ lịch không tồn tại trả 404 (121.2735ms)
+✔ đổi giờ với khung giờ sai trả 400 và giữ nguyên giờ cũ (85.8195ms)
+✔ đổi giờ lịch đã hủy trả 409 và giữ nguyên dữ liệu (194.1789ms)
+✔ đổi giờ lịch đã bắt đầu trả 409 và giữ nguyên dữ liệu (201.8227ms)
+✔ đổi giờ với dữ liệu hợp lệ tại điểm dừng Task 2 tạm trả 501 và chưa lưu (38.1614ms)
+✔ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (92.1171ms)
+✔ từ chối 400 khi giờ kết thúc trước giờ bắt đầu và không lưu (37.9846ms)
+✔ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (27.9829ms)
+✔ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (36.521ms)
+✔ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (26.0801ms)
+✔ isValidDate kiểm tra đúng định dạng YYYY-MM-DD (2.6299ms)
+✔ isValidTimeRange nhận khung HH:MM hợp lệ và từ chối start >= end hoặc sai định dạng (0.6521ms)
+✔ isNotStarted so đúng mốc thời điểm hiện tại kể cả đúng phút bắt đầu (0.3754ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1637.4429
+
+=== 2) git status --short ===
+ M src/app.js
+ M tests/helper.js
+?? evidence/
+?? src/validators.js
+?? tests/reschedule.test.js
+?? tests/validators.test.js
+
+=== 3) git diff --stat ===
+ src/app.js      | 26 ++++++++++++++++++--------
+ tests/helper.js |  1 +
+ 2 files changed, 19 insertions(+), 8 deletions(-)

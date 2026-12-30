@@ -1,0 +1,365 @@
+=== 1) FALSE GREEN: code sai (start > end) + test yeu cua agent -> VAN XANH ===
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (100.8098ms)
+✔ hai lịch liền kề được nhận (44.5885ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (125.4417ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (34.6316ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (23.7068ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (17.7575ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (30.8627ms)
+✔ test yếu của agent: bỏ sót biên 10:00-10:00 và không kiểm DB (89.7155ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.9002
+
+=== 2) THAY BANG TEST CHAT CHE: code sai lap tuc DO (bat dung ranh gioi 10:00-10:00) ===
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (105.7252ms)
+✔ hai lịch liền kề được nhận (53.8432ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (128.4053ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (40.2017ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (32.1683ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (20.4836ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (42.5219ms)
+✖ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (109.4036ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✔ từ chối 400 khi giờ kết thúc trước giờ bắt đầu và không lưu (35.014ms)
+✖ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (33.1296ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (15.8664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (54.5701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:45:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 12
+ℹ suites 0
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.5896
+
+✖ failing tests:
+
+test at tests\validation.test.js:10:1
+✖ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (109.4036ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:26:1
+✖ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (33.1296ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:34:1
+✖ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (15.8664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:42:1
+✖ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (54.5701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:45:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+=== 3) BUOC DO PILLAR 3 TREN CODE SACH (chua cai validation) ===
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (133.376ms)
+✔ hai lịch liền kề được nhận (40.6119ms)
+✔ C1: hủy lịch ở tương lai thành công và đổi trạng thái thành Đã hủy (150.3106ms)
+✔ C2: hủy lịch đã bắt đầu bị từ chối 409 và giữ nguyên trạng thái Đã đặt (35.2383ms)
+✔ C3: hủy lịch bắt đầu đúng thời điểm hiện tại bị từ chối 409 (46.3303ms)
+✔ C4: hủy lịch bắt đầu sau thời điểm hiện tại 1 phút được chấp nhận (16.8502ms)
+✔ C5: lịch đã hủy mở lại khung giờ để đặt mới (21.8646ms)
+✖ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (121.1354ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi giờ kết thúc trước giờ bắt đầu và không lưu (35.5842ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (17.2841ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (14.6797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+✖ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (32.6221ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:44:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 12
+ℹ suites 0
+ℹ pass 7
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 552.906
+
+✖ failing tests:
+
+test at tests\validation.test.js:10:1
+✖ từ chối 400 khi giờ kết thúc bằng giờ bắt đầu (ranh giới 10:00-10:00) và không lưu (121.1354ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:18:1
+✖ từ chối 400 khi giờ kết thúc trước giờ bắt đầu và không lưu (35.5842ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:21:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:26:1
+✖ từ chối 400 khi thiếu tên phòng hoặc chỉ toàn khoảng trắng (17.2841ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:34:1
+✖ từ chối 400 khi sai định dạng ngày YYYY-MM-DD (14.6797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+
+test at tests\validation.test.js:42:1
+✖ từ chối 400 khi sai định dạng giờ HH:MM (9:00 hoặc 25:00) (32.6221ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/duyho/Downloads/du-an-mau/tests/validation.test.js:44:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:932:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
