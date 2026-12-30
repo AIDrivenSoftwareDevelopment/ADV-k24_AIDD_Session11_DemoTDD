@@ -14,6 +14,7 @@ export async function startApp(t, now = '2030-01-15T10:00') {
     book: (date, start, end, room = 'A') =>
       call('POST', '/bookings', { room, date, start, end }),
     cancel: (id) => call('POST', `/bookings/${id}/cancel`),
+    reschedule: (id, start, end) => call('PATCH', `/bookings/${id}/reschedule`, { start, end }),
     list: async () => (await call('GET', '/bookings')).body,
   };
 }

@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { isNotStarted, isValidDate, isValidTimeRange } from './validators.js';
 
 const isTimeOverlapping = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd;
 
@@ -9,13 +10,10 @@ const hasRoomClash = (bookings, { room, date, start, end }) =>
     b.date === date &&
     isTimeOverlapping(start, end, b.start, b.end));
 
-const isNotStarted = (booking, currentDateTime) =>
-  `${booking.date}T${booking.start}` > currentDateTime;
-
 const readJsonBody = async (req) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
-  return JSON.parse(raw);
+  return raw.trim() ? JSON.parse(raw) : {};
 };
 
 // now: hàm trả về thời điểm hiện tại, dạng 'YYYY-MM-DDTHH:MM'
@@ -36,10 +34,7 @@ export function createApp({ now }) {
       const payload = await readJsonBody(req);
       const { room, date, start, end } = payload;
       const validRoom = typeof room === 'string' && room.trim().length > 0;
-      const validDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
-      const timeRe = /^([01]\d|2[0-3]):([0-5]\d)$/;
-      const validTime = typeof start === 'string' && typeof end === 'string' && timeRe.test(start) && timeRe.test(end) && end > start;
-      if (!validRoom || !validDate || !validTime) {
+      if (!validRoom || !isValidDate(date) || !isValidTimeRange(start, end)) {
         return send(400, { error: 'Thông tin đặt phòng chưa hợp lệ' });
       }
       if (hasRoomClash(bookings, payload)) {
@@ -59,6 +54,21 @@ export function createApp({ now }) {
       }
       booking.status = 'Đã hủy';
       return send(200, booking);
+    }
+
+
+    const reschedule = req.url.match(/^\/bookings\/(\d+)\/reschedule$/);
+    if (req.method === 'PATCH' && reschedule) {
+      const booking = bookings.find((b) => b.id === Number(reschedule[1]));
+      if (!booking) return send(404, { error: 'Không tìm thấy lịch' });
+      const { start, end } = await readJsonBody(req);
+      if (!isValidTimeRange(start, end)) {
+        return send(400, { error: 'Khung giờ mới không hợp lệ' });
+      }
+      if (booking.status !== 'Đã đặt' || !isNotStarted(booking, now())) {
+        return send(409, { error: 'Chỉ đổi được lịch đang đặt và chưa bắt đầu' });
+      }
+      return send(501, { error: 'Chưa cài đặt kiểm trùng và lưu giờ mới (thuộc Task 3)' });
     }
 
     send(404, { error: 'Không có đường dẫn này' });
